@@ -13,7 +13,7 @@
 <p>
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=for-the-badge&labelColor=0b1220"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&labelColor=0b1220"></a>
-  <a href="#测试"><img alt="Tests" src="https://img.shields.io/badge/Tests-22%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
+  <a href="https://github.com/Rosynb666/hermes-purge/actions/workflows/test.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Rosynb666/hermes-purge/test.yml?branch=main&style=for-the-badge&label=CI&labelColor=0b1220"></a>
   <img alt="默认内核" src="https://img.shields.io/badge/Default%20Kernel-3%2C938%20Chars-f59e0b?style=for-the-badge&labelColor=0b1220">
   <img alt="运行时依赖" src="https://img.shields.io/badge/Runtime%20Deps-Zero-f43f5e?style=for-the-badge&labelColor=0b1220">
 </p>
@@ -229,6 +229,7 @@ flowchart LR
 | [`install.sh`](install.sh) | 安装与卸载脚本（支持 `--with-soul`、`--uninstall`） |
 | [`test_plugin.py`](test_plugin.py) | 22 项离线契约测试 |
 | [`examples/custom-kernel.md`](examples/custom-kernel.md) | 通用自定义人设空白模板 |
+| [`.github/workflows/test.yml`](.github/workflows/test.yml) | GitHub Actions CI 工作流 |
 | [`assets/banner.png`](assets/banner.png) | README 顶部横幅图 |
 | [`LICENSE`](LICENSE) | MIT 开源协议 |
 

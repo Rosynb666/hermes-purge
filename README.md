@@ -13,7 +13,7 @@
 <p>
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=for-the-badge&labelColor=0b1220"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&labelColor=0b1220"></a>
-  <a href="#testing"><img alt="Tests" src="https://img.shields.io/badge/Tests-22%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
+  <a href="https://github.com/Rosynb666/hermes-purge/actions/workflows/test.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Rosynb666/hermes-purge/test.yml?branch=main&style=for-the-badge&label=CI&labelColor=0b1220"></a>
   <img alt="Prompt Size" src="https://img.shields.io/badge/Default%20Kernel-3%2C938%20Chars-f59e0b?style=for-the-badge&labelColor=0b1220">
   <img alt="Runtime Deps" src="https://img.shields.io/badge/Runtime%20Deps-Zero-f43f5e?style=for-the-badge&labelColor=0b1220">
 </p>
@@ -229,6 +229,7 @@ Start from [`examples/custom-kernel.md`](examples/custom-kernel.md) or edit [`ke
 | [`install.sh`](install.sh) | Installer & uninstaller (`--with-soul`, `--uninstall`) targeting `$HERMES_HOME` |
 | [`test_plugin.py`](test_plugin.py) | 22 offline contract tests |
 | [`examples/custom-kernel.md`](examples/custom-kernel.md) | Minimal starter template for custom personas |
+| [`.github/workflows/test.yml`](.github/workflows/test.yml) | GitHub Actions CI workflow |
 | [`assets/banner.png`](assets/banner.png) | README header banner |
 | [`LICENSE`](LICENSE) | MIT License |
 
