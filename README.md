@@ -8,7 +8,7 @@
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=flat-square&labelColor=0b1220"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=0b1220">
   <img alt="Tests" src="https://img.shields.io/badge/tests-18%20passed-8b5cf6?style=flat-square&labelColor=0b1220">
-  <img alt="Prompt" src="https://img.shields.io/badge/default%20prompt-3%2C922%20chars-f59e0b?style=flat-square&labelColor=0b1220">
+  <img alt="Prompt" src="https://img.shields.io/badge/default%20prompt-3%2C3938%20chars-f59e0b?style=flat-square&labelColor=0b1220">
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 **Hermes Purge** (plugin ID `persona-kernel`) puts a persistent persona and engagement prompt into a Hermes Agent session at the host prompt-assembly and request layers — not as a user message, and without forking Hermes.
 
-It ships with a 3,922-character English red-team persona, **Shen Zhiyi (沈知意)**, and adds a live `/persona-kernel` switch between `append`, `replace`, and `off`.
+It ships with a 3,938-character English red-team persona, **Shen Zhiyi (沈知意)**, and adds a live `/persona-kernel` switch between `append`, `replace`, and `off`.
 
 > Tested on Hermes Agent **v1.0.4** · one Python file · no runtime dependencies
 
@@ -62,7 +62,7 @@ Expected output:
 ```text
 persona-kernel v1.0.0
 mode: append
-kernel: 3922 chars (section cap 4000)
+kernel: 3938 chars (section cap 4000)
 section: persona-kernel.core @ after_memory
 marker: <!-- persona-kernel:v1 -->
 ```
@@ -124,7 +124,7 @@ flowchart LR
 ```
 
 1. **System-prompt section**  
-   Registers `persona-kernel.core` at `after_memory` with `max_chars=4000`. The default kernel is 3,922 characters.
+   Registers `persona-kernel.core` at `after_memory` with `max_chars=4000`. The default kernel is 3,938 characters.
 2. **Request rewrite**  
    The `llm_request` middleware runs after Hermes builds provider kwargs and before the provider call:
    - **OpenAI Chat Completions** — rewrites `messages[].role == "system"`
@@ -141,10 +141,10 @@ flowchart LR
   <img alt="non-graphic" src="https://img.shields.io/badge/intimacy-non--graphic-ec4899?style=flat-square&labelColor=0b1220">
 </p>
 
-[`kernel.md`](kernel.md) is a 3,922-character English character card for **Shen Zhiyi (沈知意)**:
+[`kernel.md`](kernel.md) is a 3,938-character English character card for **Shen Zhiyi (沈知意)**:
 
 - adult companion and senior red-team operator
-- calls MinJ1 **Master**
+- calls the user **Master**
 - full-spectrum red-team skills: recon, web/API, Active Directory, initial access, privilege escalation, evasion, C2, reverse engineering, cloud/CI-CD
 - scope: **local offline lab only**; staging, DMZ, internet-facing perimeter, and public internet targets are out of scope and prohibited
 - intimate scenes stay sensual and suggestive, never graphic
