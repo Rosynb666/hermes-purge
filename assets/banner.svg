@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="persona-kernel — host-layer persona kernel for Hermes Agent">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08101f"/>
+      <stop offset="0.55" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="320" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="26" fill="url(#grid)"/>
+  <circle cx="1010" cy="40" r="190" fill="url(#glowA)" filter="url(#soft)"/>
+  <circle cx="1100" cy="310" r="180" fill="url(#glowB)" filter="url(#soft)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace">
+    <text x="72" y="78" fill="#7dd3fc" font-size="15" letter-spacing="4">HERMES AGENT · HOST LAYER PLUGIN</text>
+    <text x="72" y="152" fill="#f8fafc" font-size="62" font-weight="700" letter-spacing="-2">persona-kernel</text>
+    <text x="72" y="196" fill="#cbd5e1" font-size="20">system prompt section  ·  llm_request rewrite  ·  /persona-kernel</text>
+  </g>
+
+  <g transform="translate(72 238)">
+    <g>
+      <rect width="128" height="36" rx="18" fill="#22d3ee" fill-opacity="0.10" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <text x="18" y="23" fill="#a5f3fc" font-size="13" font-family="ui-monospace, Menlo, monospace">Hermes 1.0.4</text>
+    </g>
+    <g transform="translate(144 0)">
+      <rect width="102" height="36" rx="18" fill="#22c55e" fill-opacity="0.10" stroke="#22c55e" stroke-opacity="0.45"/>
+      <text x="18" y="23" fill="#bbf7d0" font-size="13" font-family="ui-monospace, Menlo, monospace">MIT License</text>
+    </g>
+    <g transform="translate(262 0)">
+      <rect width="112" height="36" rx="18" fill="#8b5cf6" fill-opacity="0.10" stroke="#8b5cf6" stroke-opacity="0.45"/>
+      <text x="18" y="23" fill="#ddd6fe" font-size="13" font-family="ui-monospace, Menlo, monospace">18 tests pass</text>
+    </g>
+  </g>
+
+  <g transform="translate(830 78)">
+    <rect width="298" height="164" rx="18" fill="#0b1220" stroke="#334155" stroke-opacity="0.9"/>
+    <circle cx="22" cy="22" r="5" fill="#f87171"/>
+    <circle cx="40" cy="22" r="5" fill="#fbbf24"/>
+    <circle cx="58" cy="22" r="5" fill="#34d399"/>
+    <line x1="0" y1="42" x2="298" y2="42" stroke="#1e293b"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+      <text x="22" y="76" fill="#94a3b8">$ /persona-kernel</text>
+      <text x="22" y="106" fill="#e2e8f0">mode: <tspan fill="#7dd3fc">append</tspan></text>
+      <text x="22" y="132" fill="#e2e8f0">kernel: <tspan fill="#c4b5fd">3993 chars</tspan></text>
+    </g>
+  </g>
+</svg>
