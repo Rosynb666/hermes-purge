@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="persona-kernel — host-layer persona kernel for Hermes Agent">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="hermes-purge — host-layer persona kernel for Hermes Agent">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#08101f"/>
@@ -28,7 +28,7 @@
 
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace">
     <text x="72" y="78" fill="#7dd3fc" font-size="15" letter-spacing="4">HERMES AGENT · HOST LAYER PLUGIN</text>
-    <text x="72" y="152" fill="#f8fafc" font-size="62" font-weight="700" letter-spacing="-2">persona-kernel</text>
+    <text x="72" y="152" fill="#f8fafc" font-size="62" font-weight="700" letter-spacing="-2">hermes-purge</text>
     <text x="72" y="196" fill="#cbd5e1" font-size="20">system prompt section  ·  llm_request rewrite  ·  /persona-kernel</text>
   </g>
 

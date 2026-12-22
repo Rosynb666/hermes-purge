@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="persona-kernel — Hermes Agent 宿主层 persona kernel" width="100%">
+  <img src="assets/banner.svg" alt="hermes-purge — Hermes Agent 宿主层 persona kernel" width="100%">
 </p>
+
+<h1 align="center">Hermes Purge</h1>
 
 <p align="center">
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=flat-square&labelColor=0b1220"></a>
@@ -24,7 +26,7 @@
 
 ---
 
-**persona-kernel** 把持久的角色与任务提示写进 Hermes Agent 的宿主提示词装配层和请求层——不是发一条用户消息，也不需要 fork Hermes。
+**Hermes Purge**（插件 ID 仍是 `persona-kernel`）把持久的角色与任务提示写进 Hermes Agent 的宿主提示词装配层和请求层——不是发一条用户消息，也不需要 fork Hermes。
 
 默认附带一份 3,993 字符的英文红队 persona **沈知意 / Shen Zhiyi**，并提供会话内 `/persona-kernel` 命令在 `append`、`replace`、`off` 三种模式之间切换。
 
@@ -184,4 +186,6 @@ hermes gateway restart
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © [Rosynb666](https://github.com/Rosynb666)
+
+<p align="center"><sub>由 <a href="https://github.com/Rosynb666">Rosynb666</a> 维护 · MIT</sub></p>

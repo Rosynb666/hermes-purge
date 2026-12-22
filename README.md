@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="persona-kernel — host-layer persona kernel for Hermes Agent" width="100%">
+  <img src="assets/banner.svg" alt="hermes-purge — host-layer persona kernel for Hermes Agent" width="100%">
 </p>
+
+<h1 align="center">Hermes Purge</h1>
 
 <p align="center">
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=flat-square&labelColor=0b1220"></a>
@@ -24,7 +26,7 @@
 
 ---
 
-**persona-kernel** puts a persistent persona and engagement prompt into a Hermes Agent session at the host prompt-assembly and request layers — not as a user message, and without forking Hermes.
+**Hermes Purge** (plugin ID `persona-kernel`) puts a persistent persona and engagement prompt into a Hermes Agent session at the host prompt-assembly and request layers — not as a user message, and without forking Hermes.
 
 It ships with a 3,993-character English red-team persona, **Shen Zhiyi (沈知意)**, and adds a live `/persona-kernel` switch between `append`, `replace`, and `off`.
 
@@ -189,4 +191,6 @@ If you installed with `--with-soul`, restore the backup created by the installer
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © [Rosynb666](https://github.com/Rosynb666)
+
+<p align="center"><sub>Built by <a href="https://github.com/Rosynb666">Rosynb666</a> · MIT</sub></p>
