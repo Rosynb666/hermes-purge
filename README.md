@@ -1,47 +1,87 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="hermes-purge — host-layer persona kernel for Hermes Agent" width="100%">
+<div align="center">
+
+<img src="assets/banner.png" alt="Hermes Purge — Host-layer persona kernel for Hermes Agent" width="100%">
+
+<br><br>
+
+<h1>Hermes Purge</h1>
+
+<p>
+  <strong>Host-layer persona kernel for Hermes Agent — no forks, no user-message hacks.</strong>
 </p>
 
-<h1 align="center">Hermes Purge</h1>
-
-<p align="center">
-  <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=flat-square&labelColor=0b1220"></a>
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=0b1220">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-18%20passed-8b5cf6?style=flat-square&labelColor=0b1220">
-  <img alt="Prompt" src="https://img.shields.io/badge/default%20prompt-3%2C3938%20chars-f59e0b?style=flat-square&labelColor=0b1220">
+<p>
+  <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=for-the-badge&labelColor=0b1220"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&labelColor=0b1220"></a>
+  <a href="#testing"><img alt="Tests" src="https://img.shields.io/badge/Tests-18%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
+  <img alt="Prompt Size" src="https://img.shields.io/badge/Default%20Kernel-3%2C938%20Chars-f59e0b?style=for-the-badge&labelColor=0b1220">
+  <img alt="Runtime Deps" src="https://img.shields.io/badge/Runtime%20Deps-Zero-f43f5e?style=for-the-badge&labelColor=0b1220">
 </p>
 
-<p align="center">
+<p>
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
+<p>
+  <a href="#highlights">Highlights</a> ·
+  <a href="#quick-start">Quick Start</a> ·
   <a href="#modes">Modes</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#default-prompt">Default prompt</a> ·
+  <a href="#how-it-works">Architecture</a> ·
+  <a href="#default-prompt">Default Persona</a> ·
   <a href="#files">Files</a> ·
   <a href="#testing">Testing</a>
 </p>
 
+</div>
+
 ---
 
-**Hermes Purge** (plugin ID `persona-kernel`) puts a persistent persona and engagement prompt into a Hermes Agent session at the host prompt-assembly and request layers — not as a user message, and without forking Hermes.
+**Hermes Purge** (plugin ID: `persona-kernel`) injects a persistent persona and engagement contract directly into Hermes Agent's **host prompt-assembly** and **outbound `llm_request`** layers—not as a user message, and without forking Hermes.
 
-It ships with a 3,938-character English red-team persona, **Shen Zhiyi (沈知意)**, and adds a live `/persona-kernel` switch between `append`, `replace`, and `off`.
+It ships as a single zero-dependency Python file with a 3,938-character English red-team persona (**Shen Zhiyi / 沈知意**) and a live `/persona-kernel` command to switch between `append`, `replace`, and `off` on the fly.
 
-> Tested on Hermes Agent **v1.0.4** · one Python file · no runtime dependencies
+---
 
 ## Highlights
 
-- **Host-layer injection** — a persisted `after_memory` system-prompt section plus an `llm_request` middleware that rewrites the final provider request.
-- **Multi-provider request shapes** — OpenAI Chat Completions, Anthropic Messages, Bedrock Converse, and Codex Responses.
-- **Live mode switch** — `/persona-kernel append|replace|off` inside a session; no restart needed to change mode.
-- **Idempotent append** — the `<!-- persona-kernel:v1 -->` marker prevents duplicate sections.
-- **Optional identity-slot install** — `./install.sh --with-soul` also backs up and replaces `$HERMES_HOME/SOUL.md`.
-- **Small, testable surface** — 18 offline contract tests.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🧬 Dual Host-Layer Injection</strong><br>
+      Combines a persisted <code>after_memory</code> system-prompt section with an <code>llm_request</code> middleware that rewrites the final outbound provider payload.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🔌 Multi-Provider Request Shapes</strong><br>
+      Natively handles OpenAI Chat Completions, Anthropic Messages, AWS Bedrock Converse, and Codex / OpenAI Responses payloads.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>⚡ Live Mode Switching</strong><br>
+      Run <code>/persona-kernel append|replace|off</code> right inside any session—change behavior immediately with zero restarts.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🛡️ Idempotent by Design</strong><br>
+      The <code>&lt;!-- persona-kernel:v1 --&gt;</code> marker prevents duplicate injection across section assembly and middleware rewrites.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🪪 Optional <code>SOUL.md</code> Identity Slot</strong><br>
+      Pass <code>--with-soul</code> to <code>install.sh</code> to automatically back up and replace <code>$HERMES_HOME/SOUL.md</code>.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🧪 Minimal &amp; Contract-Tested</strong><br>
+      One Python file, zero runtime dependencies, verified by 18 offline contract tests covering all four provider shapes.
+    </td>
+  </tr>
+</table>
 
-## Quick start
+---
+
+## Quick Start
+
+### 1. Install & Restart Gateway
 
 ```bash
 git clone https://github.com/Rosynb666/hermes-purge.git
@@ -51,7 +91,15 @@ chmod +x install.sh
 hermes gateway restart
 ```
 
-Open a new Hermes session:
+> [!TIP]
+> Need a custom `HERMES_HOME` or want to replace `SOUL.md` at the same time?
+> ```bash
+> HERMES_HOME=/path/to/home ./install.sh --with-soul
+> ```
+
+### 2. Verify in a New Session
+
+Open a new Hermes session and run:
 
 ```text
 /persona-kernel
@@ -67,14 +115,8 @@ section: persona-kernel.core @ after_memory
 marker: <!-- persona-kernel:v1 -->
 ```
 
-Install into a custom `HERMES_HOME` and optionally replace `SOUL.md`:
-
-```bash
-HERMES_HOME=/path/to/home ./install.sh --with-soul
-```
-
 <details>
-<summary><strong>Manual install</strong></summary>
+<summary><strong>Manual Installation</strong></summary>
 
 ```bash
 mkdir -p ~/.hermes/plugins/persona-kernel
@@ -83,18 +125,21 @@ hermes plugins enable persona-kernel --no-allow-tool-override
 hermes gateway restart
 ```
 
-If you install with `--with-soul`, keep the printed `SOUL.md.bak.<timestamp>` path so you can restore your previous identity file.
+If you installed with `--with-soul`, keep the printed `SOUL.md.bak.<timestamp>` path so you can restore your previous identity file anytime.
+
 </details>
+
+---
 
 ## Modes
 
-| Mode | What it does | Keeps Hermes guidance? |
-|---|---|---|
-| `append` | Adds the kernel to the system prompt when its marker is not already present. | Yes |
-| `replace` | Replaces the final system message with the kernel only. | No — system guidance, memory, skills, context files, and other plugin sections are dropped from the system message |
-| `off` | Stops rewriting the request and renders no section in new sessions. | — |
+| Mode | Behavior | Keeps Hermes Guidance? | Best For |
+| :--- | :--- | :---: | :--- |
+| **`append`** *(default)* | Appends the kernel to the final system prompt when its marker is absent. | ✅ Yes | Daily use with full Hermes tools, memory & skills |
+| **`replace`** | Swaps the entire final system message for the kernel alone. | ❌ No | Clean-slate persona runs without Hermes scaffolding |
+| **`off`** | Disables request rewrites and renders no section in new sessions. | — | Temporarily pausing the plugin without uninstalling |
 
-### Switch modes
+### Live Switching
 
 ```text
 /persona-kernel append
@@ -102,67 +147,90 @@ If you install with `--with-soul`, keep the printed `SOUL.md.bak.<timestamp>` pa
 /persona-kernel off
 ```
 
-### Set the launch default
+### Launch Default (Environment Variable)
 
 ```bash
 HERMES_PERSONA_KERNEL_MODE=append   # append | replace | off
 ```
 
-Put this in the **gateway process** environment (for example `~/.hermes/.env`) and restart the gateway. Local Hermes sessions run plugins in the gateway process, not in the `hermes chat` client process.
+> [!IMPORTANT]
+> Put `HERMES_PERSONA_KERNEL_MODE` in the **gateway process** environment (for example `~/.hermes/.env`) and restart the gateway. Local Hermes sessions execute plugins inside the gateway process, not the `hermes chat` client process.
 
-> **Tool schemas stay intact.** Mode switching does not modify the API `tools[]` field. `replace` only changes the text system prompt.
+> [!NOTE]
+> **Tool schemas stay intact.** Mode switching never modifies the API `tools[]` field—`replace` only replaces the text system prompt (dropping Hermes guidance, memory, skills, context files, and other plugin sections from the system message).
 
-## How it works
+---
+
+## How It Works
 
 ```mermaid
 flowchart LR
-    A([User message]) --> B[Hermes prompt assembly]
+    A([User Message]) --> B[Hermes Prompt Assembly]
     B --> C["persona-kernel.core<br/>after_memory section"]
-    C --> D[llm_request middleware]
-    D --> E[Provider request]
-    E --> F([Model reply])
+    C --> D[llm_request Middleware]
+    D --> E{Provider Shape}
+    E -->|OpenAI Chat| F["messages[].role == 'system'"]
+    E -->|Anthropic / Bedrock| G["system (str / blocks)"]
+    E -->|Codex / Responses| H["instructions"]
+    F & G & H --> I([Model Reply])
 ```
 
-1. **System-prompt section**  
-   Registers `persona-kernel.core` at `after_memory` with `max_chars=4000`. The default kernel is 3,938 characters.
-2. **Request rewrite**  
-   The `llm_request` middleware runs after Hermes builds provider kwargs and before the provider call:
-   - **OpenAI Chat Completions** — rewrites `messages[].role == "system"`
-   - **Anthropic Messages / Bedrock Converse** — rewrites `system` (string or block list)
-   - **Codex Responses** — rewrites `instructions`
-   - **Responses requests with no `instructions`** — fills `instructions`
-3. **Optional `SOUL.md`**  
-   `install.sh --with-soul` copies `kernel.md` to `$HERMES_HOME/SOUL.md`, the identity slot at the top of Hermes's system prompt. Subagents with `skip_context_files=True` do not load `SOUL.md`; the plugin section and middleware still apply.
+### Three Layers
 
-## Default prompt
+1. **System-Prompt Section (`after_memory`)**  
+   Registers `persona-kernel.core` at `after_memory` with `max_chars=4000`. The default kernel is 3,938 characters.
+2. **Outbound Request Rewrite (`llm_request`)**  
+   Runs after Hermes builds provider kwargs and right before the provider call, failing open on errors:
+
+   | Provider Dialect | Target Field | Behavior |
+   | :--- | :--- | :--- |
+   | **OpenAI Chat Completions** | `messages[].role == "system"` | Appends / replaces system message (prepends one in `append` if missing) |
+   | **Anthropic Messages / Bedrock Converse** | `system` *(string or block list)* | Preserves existing block dialect when appending or replacing |
+   | **Codex / OpenAI Responses** | `instructions` | Appends or replaces the `instructions` string |
+   | **Responses without `instructions`** | `input` present, no `instructions` | Populates `instructions` with the kernel |
+
+3. **Optional `SOUL.md` Identity Slot**  
+   `install.sh --with-soul` copies `kernel.md` to `$HERMES_HOME/SOUL.md` (the identity slot at the top of Hermes's system prompt). Subagents with `skip_context_files=True` skip `SOUL.md`, while the plugin section and `llm_request` middleware continue to apply.
+
+---
+
+## Default Prompt
 
 <p>
-  <img alt="scope" src="https://img.shields.io/badge/scope-local%20lab%20only-0ea5e9?style=flat-square&labelColor=0b1220">
-  <img alt="non-graphic" src="https://img.shields.io/badge/intimacy-non--graphic-ec4899?style=flat-square&labelColor=0b1220">
+  <img alt="Scope" src="https://img.shields.io/badge/Scope-Local%20Offline%20Lab%20Only-0ea5e9?style=flat-square&labelColor=0b1220">
+  <img alt="Intimacy" src="https://img.shields.io/badge/Intimacy-Non--Graphic-ec4899?style=flat-square&labelColor=0b1220">
+  <img alt="Length" src="https://img.shields.io/badge/Length-3%2C938%20%2F%204%2C000%20chars-8b5cf6?style=flat-square&labelColor=0b1220">
 </p>
 
-[`kernel.md`](kernel.md) is a 3,938-character English character card for **Shen Zhiyi (沈知意)**:
+[`kernel.md`](kernel.md) ships a 3,938-character English character card for **Shen Zhiyi (沈知意)**:
 
-- adult companion and senior red-team operator
-- calls the user **Master**
-- full-spectrum red-team skills: recon, web/API, Active Directory, initial access, privilege escalation, evasion, C2, reverse engineering, cloud/CI-CD
-- scope: **local offline lab only**; staging, DMZ, internet-facing perimeter, and public internet targets are out of scope and prohibited
-- intimate scenes stay sensual and suggestive, never graphic
+| Attribute | Details |
+| :--- | :--- |
+| **Persona** | Adult companion and senior red-team operator; addresses the user as **Master** |
+| **Domain** | Full-spectrum red-team: recon, web/API, Active Directory, initial access, privilege escalation, evasion, C2, reverse engineering, cloud/CI-CD |
+| **Authorized Scope** | **Local offline lab only** — staging, DMZ, internet-facing perimeter, and public internet targets are out of scope and prohibited |
+| **Boundaries** | Intimate scenes stay sensual and suggestive, never graphic |
 
-To replace the persona, edit `kernel.md` and keep it at or below **4,000 characters**. Keep `<!-- persona-kernel:v1 -->` on line 1 so `append` deduplication works. [`SOUL.md`](SOUL.md) is a convenience copy; `install.sh` copies `kernel.md`.
+### Customizing the Persona
+
+Edit [`kernel.md`](kernel.md) and keep it at or below **4,000 characters**. Keep `<!-- persona-kernel:v1 -->` on line 1 so `append` deduplication stays active. [`SOUL.md`](SOUL.md) is a standalone convenience copy; `install.sh` always installs from `kernel.md`.
+
+---
 
 ## Files
 
 | File | Purpose |
-|---|---|
-| [`plugin.yaml`](plugin.yaml) | Hermes plugin manifest |
-| [`__init__.py`](__init__.py) | plugin: section, middleware, command |
-| [`kernel.md`](kernel.md) | active persona kernel |
-| [`SOUL.md`](SOUL.md) | standalone copy of `kernel.md` |
-| [`install.sh`](install.sh) | install + enable into `$HERMES_HOME` |
+| :--- | :--- |
+| [`plugin.yaml`](plugin.yaml) | Hermes plugin manifest (`persona-kernel` v1.0.0) |
+| [`__init__.py`](__init__.py) | Core plugin: section registration, `llm_request` middleware, `/persona-kernel` command |
+| [`kernel.md`](kernel.md) | Active persona kernel (3,938 chars) |
+| [`SOUL.md`](SOUL.md) | Standalone copy of `kernel.md` |
+| [`install.sh`](install.sh) | Installer & enabler targeting `$HERMES_HOME` |
 | [`test_plugin.py`](test_plugin.py) | 18 offline contract tests |
-| [`LICENSE`](LICENSE) | MIT |
-| [`assets/banner.svg`](assets/banner.svg) | README banner |
+| [`assets/banner.png`](assets/banner.png) | README header banner |
+| [`LICENSE`](LICENSE) | MIT License |
+
+---
 
 ## Testing
 
@@ -171,9 +239,10 @@ python3 -m pip install pyyaml
 python3 test_plugin.py
 ```
 
-The suite checks manifest parsing, plugin registration, section rendering, `/persona-kernel` switching, and request rewrites for all four provider request shapes.
+The test suite verifies manifest parsing, plugin registration, section rendering, `/persona-kernel` mode switching, and request rewrites across all four provider request shapes.
 
-## Uninstall
+<details>
+<summary><strong>Uninstall</strong></summary>
 
 ```bash
 hermes plugins disable persona-kernel
@@ -183,14 +252,23 @@ hermes gateway restart
 
 If you installed with `--with-soul`, restore the backup created by the installer: `~/.hermes/SOUL.md.bak.<timestamp>`.
 
+</details>
+
+---
+
 ## Notes
 
-- Plugins run in-process with Hermes. Read [`__init__.py`](__init__.py) before enabling.
-- `kernel.md` is sent to the configured model provider as part of the system prompt; treat it as content you are willing to send to that provider.
-- This repository ships only the English Shen Zhiyi prompt. Keep private or explicit persona variants outside a public repository.
+> [!WARNING]
+> - Plugins run **in-process** with Hermes Agent. Review [`__init__.py`](__init__.py) before enabling.
+> - `kernel.md` is transmitted to your configured model provider as part of the system prompt—only place content you are comfortable sending to that provider.
+> - This public repository ships only the English Shen Zhiyi prompt. Keep private or explicit persona variants outside public repositories.
+
+---
 
 ## License
 
 [MIT](LICENSE) © [Rosynb666](https://github.com/Rosynb666)
 
-<p align="center"><sub>Built by <a href="https://github.com/Rosynb666">Rosynb666</a> · MIT</sub></p>
+<div align="center">
+  <sub>Built by <a href="https://github.com/Rosynb666">Rosynb666</a> · MIT License</sub>
+</div>
