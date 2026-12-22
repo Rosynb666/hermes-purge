@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -106,6 +107,18 @@ class PersonaKernelTests(unittest.TestCase):
         self.assertNotIn("HOST", out["request"]["messages"][0]["content"])
         self.assertIsNone(self.mod._on_llm_request(request=out["request"]))
 
+    def test_chat_completions_developer_role(self):
+        req = {"messages": [{"role": "developer", "content": "HOST"}, {"role": "user", "content": "hi"}]}
+        out = self.mod._on_llm_request(request=req)
+        self.assertIsNotNone(out)
+        self.assertEqual(out["request"]["messages"][0]["role"], "developer")
+        self.assertEqual(out["request"]["messages"][0]["content"], "HOST\n\n" + self.mod.KERNEL)
+        self.assertIsNone(self.mod._on_llm_request(request=out["request"]))
+        self.mod._MODE = "replace"
+        out = self.mod._on_llm_request(request=req)
+        self.assertEqual(out["request"]["messages"][0]["role"], "developer")
+        self.assertEqual(out["request"]["messages"][0]["content"], self.mod.KERNEL)
+
     def test_off_is_passthrough(self):
         self.mod._MODE = "off"
         req = {"messages": [{"role": "system", "content": "HOST"}]}
@@ -171,6 +184,38 @@ class PersonaKernelTests(unittest.TestCase):
         self.assertEqual(self.mod._MODE, "replace")
         self.assertIn("mode: off", self.mod._on_command("off"))
         self.assertIn("usage:", self.mod._on_command("nope"))
+
+    def test_command_reload_updates_kernel(self):
+        orig_path = self.mod._KERNEL_PATH
+        orig_kernel = self.mod.KERNEL
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                p = Path(tmpdir) / "kernel.md"
+                p.write_text(f"{MARKER}\nCustom reloaded persona.\n", encoding="utf-8")
+                self.mod._KERNEL_PATH = p
+                reply = self.mod._on_command("reload")
+                self.assertIn("reloaded:", reply)
+                self.assertIn("Custom reloaded persona.", self.mod.KERNEL)
+        finally:
+            self.mod._KERNEL_PATH = orig_path
+            self.mod.KERNEL = orig_kernel
+
+    def test_command_reload_missing_file_keeps_previous_kernel(self):
+        orig_path = self.mod._KERNEL_PATH
+        orig_kernel = self.mod.KERNEL
+        try:
+            self.mod._KERNEL_PATH = ROOT / "does-not-exist-kernel.md"
+            reply = self.mod._on_command("reload")
+            self.assertIn("reload failed", reply)
+            self.assertEqual(self.mod.KERNEL, orig_kernel)
+        finally:
+            self.mod._KERNEL_PATH = orig_path
+            self.mod.KERNEL = orig_kernel
+
+    def test_custom_kernel_example_is_valid(self):
+        example = (ROOT / "examples" / "custom-kernel.md").read_text(encoding="utf-8").strip()
+        self.assertIn(MARKER, example)
+        self.assertLessEqual(len(example), 4000)
 
     def test_bad_mode_falls_back(self):
         self.assertEqual(self.mod._normalise_mode("bogus"), "append")

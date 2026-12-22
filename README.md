@@ -13,7 +13,7 @@
 <p>
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=for-the-badge&labelColor=0b1220"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&labelColor=0b1220"></a>
-  <a href="#testing"><img alt="Tests" src="https://img.shields.io/badge/Tests-18%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
+  <a href="#testing"><img alt="Tests" src="https://img.shields.io/badge/Tests-22%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
   <img alt="Prompt Size" src="https://img.shields.io/badge/Default%20Kernel-3%2C938%20Chars-f59e0b?style=for-the-badge&labelColor=0b1220">
   <img alt="Runtime Deps" src="https://img.shields.io/badge/Runtime%20Deps-Zero-f43f5e?style=for-the-badge&labelColor=0b1220">
 </p>
@@ -57,8 +57,8 @@ It ships as a single zero-dependency Python file with a 3,938-character English 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>⚡ Live Mode Switching</strong><br>
-      Run <code>/persona-kernel append|replace|off</code> right inside any session—change behavior immediately with zero restarts.
+      <strong>⚡ Live Mode Switch &amp; Hot Reload</strong><br>
+      Run <code>/persona-kernel append|replace|off|reload</code> right inside any session—switch modes or reload <code>kernel.md</code> with zero restarts.
     </td>
     <td width="50%" valign="top">
       <strong>🛡️ Idempotent by Design</strong><br>
@@ -72,7 +72,7 @@ It ships as a single zero-dependency Python file with a 3,938-character English 
     </td>
     <td width="50%" valign="top">
       <strong>🧪 Minimal &amp; Contract-Tested</strong><br>
-      One Python file, zero runtime dependencies, verified by 18 offline contract tests covering all four provider shapes.
+      One Python file, zero runtime dependencies, verified by 22 offline contract tests in CI covering all four provider shapes.
     </td>
   </tr>
 </table>
@@ -139,12 +139,13 @@ If you installed with `--with-soul`, keep the printed `SOUL.md.bak.<timestamp>` 
 | **`replace`** | Swaps the entire final system message for the kernel alone. | ❌ No | Clean-slate persona runs without Hermes scaffolding |
 | **`off`** | Disables request rewrites and renders no section in new sessions. | — | Temporarily pausing the plugin without uninstalling |
 
-### Live Switching
+### Live Switching & Hot Reload
 
 ```text
 /persona-kernel append
 /persona-kernel replace
 /persona-kernel off
+/persona-kernel reload
 ```
 
 ### Launch Default (Environment Variable)
@@ -184,7 +185,7 @@ flowchart LR
 
    | Provider Dialect | Target Field | Behavior |
    | :--- | :--- | :--- |
-   | **OpenAI Chat Completions** | `messages[].role == "system"` | Appends / replaces system message (prepends one in `append` if missing) |
+   | **OpenAI Chat Completions** | `messages[].role` (`"system"` / `"developer"`) | Appends / replaces existing system or developer message (prepends `system` in `append` if missing) |
    | **Anthropic Messages / Bedrock Converse** | `system` *(string or block list)* | Preserves existing block dialect when appending or replacing |
    | **Codex / OpenAI Responses** | `instructions` | Appends or replaces the `instructions` string |
    | **Responses without `instructions`** | `input` present, no `instructions` | Populates `instructions` with the kernel |
@@ -213,7 +214,7 @@ flowchart LR
 
 ### Customizing the Persona
 
-Edit [`kernel.md`](kernel.md) and keep it at or below **4,000 characters**. Keep `<!-- persona-kernel:v1 -->` on line 1 so `append` deduplication stays active. [`SOUL.md`](SOUL.md) is a standalone convenience copy; `install.sh` always installs from `kernel.md`.
+Start from [`examples/custom-kernel.md`](examples/custom-kernel.md) or edit [`kernel.md`](kernel.md) directly, keeping it at or below **4,000 characters**. Keep `<!-- persona-kernel:v1 -->` on line 1 so `append` deduplication stays active, then run `/persona-kernel reload` to apply changes without restarting. [`SOUL.md`](SOUL.md) is a standalone convenience copy; `install.sh` always installs from `kernel.md`.
 
 ---
 
@@ -225,8 +226,9 @@ Edit [`kernel.md`](kernel.md) and keep it at or below **4,000 characters**. Keep
 | [`__init__.py`](__init__.py) | Core plugin: section registration, `llm_request` middleware, `/persona-kernel` command |
 | [`kernel.md`](kernel.md) | Active persona kernel (3,938 chars) |
 | [`SOUL.md`](SOUL.md) | Standalone copy of `kernel.md` |
-| [`install.sh`](install.sh) | Installer & enabler targeting `$HERMES_HOME` |
-| [`test_plugin.py`](test_plugin.py) | 18 offline contract tests |
+| [`install.sh`](install.sh) | Installer & uninstaller (`--with-soul`, `--uninstall`) targeting `$HERMES_HOME` |
+| [`test_plugin.py`](test_plugin.py) | 22 offline contract tests |
+| [`examples/custom-kernel.md`](examples/custom-kernel.md) | Minimal starter template for custom personas |
 | [`assets/banner.png`](assets/banner.png) | README header banner |
 | [`LICENSE`](LICENSE) | MIT License |
 
@@ -244,13 +246,22 @@ The test suite verifies manifest parsing, plugin registration, section rendering
 <details>
 <summary><strong>Uninstall</strong></summary>
 
+One-command uninstall:
+
+```bash
+./install.sh --uninstall
+hermes gateway restart
+```
+
+Or manually:
+
 ```bash
 hermes plugins disable persona-kernel
 rm -rf ~/.hermes/plugins/persona-kernel
 hermes gateway restart
 ```
 
-If you installed with `--with-soul`, restore the backup created by the installer: `~/.hermes/SOUL.md.bak.<timestamp>`.
+If you installed with `--with-soul`, `./install.sh --uninstall` prints the exact restore command for your latest `~/.hermes/SOUL.md.bak.<timestamp>`.
 
 </details>
 

@@ -140,11 +140,15 @@ def _rewrite_request(request: dict[str, Any], mode: str, kernel: str) -> dict[st
         req["system"] = new
         return req
 
-    # 3. Chat Completions: a role=system message in messages[].
+    # 3. Chat Completions: a role=system or role=developer message in messages[].
     messages = req.get("messages")
     if isinstance(messages, list):
         index = next(
-            (i for i, msg in enumerate(messages) if isinstance(msg, dict) and msg.get("role") == "system"),
+            (
+                i
+                for i, msg in enumerate(messages)
+                if isinstance(msg, dict) and msg.get("role") in ("system", "developer")
+            ),
             None,
         )
         if index is not None:
@@ -202,7 +206,7 @@ def _on_llm_request(request: dict[str, Any] | None = None, **kwargs: Any) -> dic
 
 
 def _on_command(raw_args: str = "", **_kwargs: Any) -> str:
-    global _MODE
+    global _MODE, KERNEL
     arg = str(raw_args or "").strip().lower()
     if arg in MODES:
         _MODE = arg
@@ -210,6 +214,18 @@ def _on_command(raw_args: str = "", **_kwargs: Any) -> str:
             f"persona-kernel mode: {_MODE}. "
             + ("Section changes apply to sessions started after this switch." if _MODE != "off" else "No prompt section is rendered for new sessions.")
         )
+    if arg == "reload":
+        loaded = _load_kernel()
+        if not loaded:
+            return f"persona-kernel reload failed: {_KERNEL_PATH.name} is empty or unreadable; keeping previous kernel ({len(KERNEL)} chars)."
+        KERNEL = loaded
+        warnings: list[str] = []
+        if MARKER not in KERNEL:
+            warnings.append(f"missing marker {MARKER}")
+        if len(KERNEL) > MAX_SECTION_CHARS:
+            warnings.append(f"exceeds section cap {MAX_SECTION_CHARS} (middleware still injects)")
+        suffix = f" [warning: {'; '.join(warnings)}]" if warnings else ""
+        return f"persona-kernel reloaded: {len(KERNEL)} chars (section cap {MAX_SECTION_CHARS}), mode: {_MODE}.{suffix}"
     if arg in ("", "status"):
         return (
             f"persona-kernel v{PLUGIN_VERSION}\n"
@@ -218,7 +234,7 @@ def _on_command(raw_args: str = "", **_kwargs: Any) -> str:
             f"section: {SECTION_ID} @ after_memory\n"
             f"marker: {MARKER}"
         )
-    return "usage: /persona-kernel [status|append|replace|off]"
+    return "usage: /persona-kernel [status|append|replace|off|reload]"
 
 
 def register(ctx) -> None:
@@ -241,6 +257,6 @@ def register(ctx) -> None:
     ctx.register_command(
         "persona-kernel",
         _on_command,
-        description="Show or switch the persona-kernel host layer mode.",
-        args_hint="[status|append|replace|off]",
+        description="Show, reload, or switch the persona-kernel host layer mode.",
+        args_hint="[status|append|replace|off|reload]",
     )

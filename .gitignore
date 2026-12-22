@@ -1,7 +1,18 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS & editor
 .DS_Store
-*.zip
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Backups
 *.bak.*
-.workflow-lite/
-.env

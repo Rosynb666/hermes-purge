@@ -13,7 +13,7 @@
 <p>
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=for-the-badge&labelColor=0b1220"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&labelColor=0b1220"></a>
-  <a href="#测试"><img alt="Tests" src="https://img.shields.io/badge/Tests-18%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
+  <a href="#测试"><img alt="Tests" src="https://img.shields.io/badge/Tests-22%20Passed-8b5cf6?style=for-the-badge&labelColor=0b1220"></a>
   <img alt="默认内核" src="https://img.shields.io/badge/Default%20Kernel-3%2C938%20Chars-f59e0b?style=for-the-badge&labelColor=0b1220">
   <img alt="运行时依赖" src="https://img.shields.io/badge/Runtime%20Deps-Zero-f43f5e?style=for-the-badge&labelColor=0b1220">
 </p>
@@ -57,8 +57,8 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>⚡ 会话内热切换</strong><br>
-      直接在会话中输入 <code>/persona-kernel append|replace|off</code>，无需重启网关即可实时切换模式。
+      <strong>⚡ 会话内热切换与热重载</strong><br>
+      直接输入 <code>/persona-kernel append|replace|off|reload</code>，无需重启网关即可切模式或重载 <code>kernel.md</code>。
     </td>
     <td width="50%" valign="top">
       <strong>🛡️ 幂等防重设计</strong><br>
@@ -72,7 +72,7 @@
     </td>
     <td width="50%" valign="top">
       <strong>🧪 轻量可测</strong><br>
-      单文件、零运行时依赖，附带 18 项离线契约测试，完整覆盖四种 provider 请求形状。
+      单文件、零运行时依赖，附带 22 项 CI 离线契约测试，完整覆盖四种 provider 请求形状。
     </td>
   </tr>
 </table>
@@ -139,12 +139,13 @@ hermes gateway restart
 | **`replace`** | 将最终 system message 整体替换为内核本身。 | ❌ 否 | 纯净人设运行，移除 Hermes 默认提示词脚手架 |
 | **`off`** | 停止请求改写，且新会话不再渲染 section。 | — | 临时关闭插件，无需卸载 |
 
-### 会话内切换
+### 会话内切换与热重载
 
 ```text
 /persona-kernel append
 /persona-kernel replace
 /persona-kernel off
+/persona-kernel reload
 ```
 
 ### 设置启动默认模式
@@ -184,7 +185,7 @@ flowchart LR
 
    | Provider 类型 | 目标字段 | 处理方式 |
    | :--- | :--- | :--- |
-   | **OpenAI Chat Completions** | `messages[].role == "system"` | 追加或替换 system 消息（`append` 下若缺失则自动补到开头） |
+   | **OpenAI Chat Completions** | `messages[].role`（`"system"` / `"developer"`） | 追加或替换已有 system/developer 消息（`append` 下若缺失则自动补 `system` 到开头） |
    | **Anthropic Messages / Bedrock Converse** | `system` *（字符串或 block 列表）* | 保持原有 block 结构方言进行追加或替换 |
    | **Codex / OpenAI Responses** | `instructions` | 追加或替换 `instructions` 字段 |
    | **无 `instructions` 的 Responses** | 仅有 `input` 字段 | 自动补齐 `instructions` 为内核文本 |
@@ -213,7 +214,7 @@ flowchart LR
 
 ### 自定义人设
 
-直接修改 [`kernel.md`](kernel.md) 并将长度控制在 **4,000 字符**以内即可。如需保持 `append` 模式的幂等去重，请保留第一行的 `<!-- persona-kernel:v1 -->`。[`SOUL.md`](SOUL.md) 为独立副本；`install.sh` 始终从 `kernel.md` 复制。
+可基于 [`examples/custom-kernel.md`](examples/custom-kernel.md) 起步或直接修改 [`kernel.md`](kernel.md)，将长度控制在 **4,000 字符**以内。保留第一行 `<!-- persona-kernel:v1 -->` 以维持 `append` 去重，改完后在会话里执行 `/persona-kernel reload` 即可生效。[`SOUL.md`](SOUL.md) 为独立副本；`install.sh` 始终从 `kernel.md` 复制。
 
 ---
 
@@ -225,8 +226,9 @@ flowchart LR
 | [`__init__.py`](__init__.py) | 插件本体：section 注册、`llm_request` middleware、`/persona-kernel` 命令 |
 | [`kernel.md`](kernel.md) | 当前生效的 persona 内核（3,938 字符） |
 | [`SOUL.md`](SOUL.md) | `kernel.md` 的独立拷贝 |
-| [`install.sh`](install.sh) | 安装并启用插件到 `$HERMES_HOME` |
-| [`test_plugin.py`](test_plugin.py) | 18 项离线契约测试 |
+| [`install.sh`](install.sh) | 安装与卸载脚本（支持 `--with-soul`、`--uninstall`） |
+| [`test_plugin.py`](test_plugin.py) | 22 项离线契约测试 |
+| [`examples/custom-kernel.md`](examples/custom-kernel.md) | 通用自定义人设空白模板 |
 | [`assets/banner.png`](assets/banner.png) | README 顶部横幅图 |
 | [`LICENSE`](LICENSE) | MIT 开源协议 |
 
@@ -244,13 +246,22 @@ python3 test_plugin.py
 <details>
 <summary><strong>卸载插件</strong></summary>
 
+一键卸载：
+
+```bash
+./install.sh --uninstall
+hermes gateway restart
+```
+
+或手动卸载：
+
 ```bash
 hermes plugins disable persona-kernel
 rm -rf ~/.hermes/plugins/persona-kernel
 hermes gateway restart
 ```
 
-如果安装时使用了 `--with-soul`，请从 `~/.hermes/SOUL.md.bak.<timestamp>` 恢复原有的 `SOUL.md`。
+如果安装时使用了 `--with-soul`，`./install.sh --uninstall` 会自动打印最新 `~/.hermes/SOUL.md.bak.<timestamp>` 的恢复命令。
 
 </details>
 
