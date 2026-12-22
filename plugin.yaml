@@ -1,6 +1,6 @@
 name: persona-kernel
 version: "1.0.0"
 description: "Host-layer persona kernel for Hermes Agent: a persisted system-prompt section, an llm_request rewrite that appends or replaces the final system prompt, and a /persona-kernel mode switch. Ships the Shen Zhiyi red-team identity and engagement contract."
-author: "MinJ1"
+author: "Rosynb666"
 provides_middleware:
   - llm_request

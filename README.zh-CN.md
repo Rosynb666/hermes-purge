@@ -42,8 +42,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/Rosynb666/hermes-persona-kernel.git
-cd hermes-persona-kernel
+git clone https://github.com/Rosynb666/hermes-purge.git
+cd hermes-purge
 chmod +x install.sh
 ./install.sh
 hermes gateway restart
