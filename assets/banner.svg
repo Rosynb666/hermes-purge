@@ -56,7 +56,7 @@
     <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
       <text x="22" y="76" fill="#94a3b8">$ /persona-kernel</text>
       <text x="22" y="106" fill="#e2e8f0">mode: <tspan fill="#7dd3fc">append</tspan></text>
-      <text x="22" y="132" fill="#e2e8f0">kernel: <tspan fill="#c4b5fd">3993 chars</tspan></text>
+      <text x="22" y="132" fill="#e2e8f0">kernel: <tspan fill="#c4b5fd">3922 chars</tspan></text>
     </g>
   </g>
 </svg>

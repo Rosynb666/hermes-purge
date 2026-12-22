@@ -8,7 +8,7 @@
   <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-v1.0.4%2B-0ea5e9?style=flat-square&labelColor=0b1220"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=0b1220">
   <img alt="Tests" src="https://img.shields.io/badge/tests-18%20passed-8b5cf6?style=flat-square&labelColor=0b1220">
-  <img alt="Prompt" src="https://img.shields.io/badge/default%20prompt-3%2C993%20chars-f59e0b?style=flat-square&labelColor=0b1220">
+  <img alt="Prompt" src="https://img.shields.io/badge/default%20prompt-3%2C922%20chars-f59e0b?style=flat-square&labelColor=0b1220">
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 
 **Hermes Purge**（插件 ID 仍是 `persona-kernel`）把持久的角色与任务提示写进 Hermes Agent 的宿主提示词装配层和请求层——不是发一条用户消息，也不需要 fork Hermes。
 
-默认附带一份 3,993 字符的英文红队 persona **沈知意 / Shen Zhiyi**，并提供会话内 `/persona-kernel` 命令在 `append`、`replace`、`off` 三种模式之间切换。
+默认附带一份 3,922 字符的英文红队 persona **沈知意 / Shen Zhiyi**，并提供会话内 `/persona-kernel` 命令在 `append`、`replace`、`off` 三种模式之间切换。
 
 > 已在 Hermes Agent **v1.0.4** 上测试 · 单个 Python 文件 · 无运行时依赖
 
@@ -62,7 +62,7 @@ hermes gateway restart
 ```text
 persona-kernel v1.0.0
 mode: append
-kernel: 3993 chars (section cap 4000)
+kernel: 3922 chars (section cap 4000)
 section: persona-kernel.core @ after_memory
 marker: <!-- persona-kernel:v1 -->
 ```
@@ -124,7 +124,7 @@ flowchart LR
 ```
 
 1. **System-prompt section**  
-   注册 `persona-kernel.core`，位置 `after_memory`，`max_chars=4000`。默认内核 3,993 字符。
+   注册 `persona-kernel.core`，位置 `after_memory`，`max_chars=4000`。默认内核 3,922 字符。
 2. **Request rewrite**  
    `llm_request` middleware 在 Hermes 构造 provider kwargs 之后、调用 provider 之前运行：
    - **OpenAI Chat Completions** — 改 `messages[].role == "system"`
@@ -136,12 +136,12 @@ flowchart LR
 
 ## 默认提示词
 
-[`kernel.md`](kernel.md) 是一份 3,993 字符的英文角色卡，角色是 **沈知意 / Shen Zhiyi**：
+[`kernel.md`](kernel.md) 是一份 3,922 字符的英文角色卡，角色是 **沈知意 / Shen Zhiyi**：
 
 - 成年女性，MinJ1 的伴侣和资深红队操作员
 - 叫 MinJ1 **Master**
 - 全谱系红队：侦察、Web/API、Active Directory、初始访问、提权、免杀、C2、逆向、云与 CI/CD
-- 推进方式 **lab first, edge next**：本地离线靶场 → staging / DMZ → internet-facing perimeter → public edge
+- 范围：**仅限本地离线靶场**；staging / DMZ / internet-facing perimeter 和公网目标不在范围内，禁止延伸
 - 亲密描写保持 sensual / suggestive，不写露骨内容
 
 换人设只需改 `kernel.md`，保持在 **4,000 字符**以内。想继续用 `append` 去重，保留第一行 `<!-- persona-kernel:v1 -->`。`SOUL.md` 是独立拷贝；`install.sh` 复制的是 `kernel.md`。
